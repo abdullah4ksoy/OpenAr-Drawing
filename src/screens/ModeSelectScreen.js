@@ -11,9 +11,11 @@ import {
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useTheme } from "../../App";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function ModeSelectScreen({ imageUri, onSelectMode, onCancel }) {
   const { isDark } = useTheme();
+  const { t } = useLanguage();
   const styles = getStyles(isDark);
   const [saveToRecent, setSaveToRecent] = useState(false);
 
@@ -29,14 +31,14 @@ export default function ModeSelectScreen({ imageUri, onSelectMode, onCancel }) {
           <TouchableOpacity style={styles.iconButton} onPress={onCancel}>
             <MaterialIcons name="close" size={26} color={isDark ? "#ffffff" : "#0f172a"} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Çizim Modu Seç</Text>
+          <Text style={styles.headerTitle}>{t('selectDrawingMode')}</Text>
           <View style={styles.placeholderBtn} />
         </View>
 
         <View style={styles.content}>
-          <Text style={styles.title}>Nasıl çizim yapmak istersin?</Text>
+          <Text style={styles.title}>{t('howToDraw')}</Text>
           <Text style={styles.subtitle}>
-            Seçtiğin resmi arka planda nasıl kullanacağını belirle.
+            {t('howToDrawSubtitle')}
           </Text>
 
           {/* Preview of the chosen image */}
@@ -66,10 +68,9 @@ export default function ModeSelectScreen({ imageUri, onSelectMode, onCancel }) {
                 <MaterialIcons name="camera-alt" size={32} color="#13b6ec" />
               </View>
               <View style={styles.optionTextContainer}>
-                <Text style={styles.optionTitle}>Kamerayla Çizin</Text>
+                <Text style={styles.optionTitle}>{t('drawWithCamera')}</Text>
                 <Text style={styles.optionDesc}>
-                  Resim saydamlaştırılır. Arka planda kamerayı açarak gerçek
-                  dünyadaki bir kağıda bakarak çizersin.
+                  {t('drawWithCameraDesc')}
                 </Text>
               </View>
               <MaterialIcons name="chevron-right" size={24} color={isDark ? "#64748b" : "#cbd5e1"} />
@@ -90,10 +91,9 @@ export default function ModeSelectScreen({ imageUri, onSelectMode, onCancel }) {
                 <MaterialIcons name="smartphone" size={32} color="#f43f5e" />
               </View>
               <View style={styles.optionTextContainer}>
-                <Text style={styles.optionTitle}>Ekranla Çizin</Text>
+                <Text style={styles.optionTitle}>{t('drawWithScreen')}</Text>
                 <Text style={styles.optionDesc}>
-                  Resim ekrana sabitlenir. Telefonun üzerine bir kağıt koyup
-                  doğrudan ekrandan kopya çekersin.
+                  {t('drawWithScreenDesc')}
                 </Text>
               </View>
               <MaterialIcons name="chevron-right" size={24} color={isDark ? "#64748b" : "#cbd5e1"} />
@@ -109,7 +109,7 @@ export default function ModeSelectScreen({ imageUri, onSelectMode, onCancel }) {
             <View style={[styles.checkbox, saveToRecent && styles.checkboxChecked]}>
               {saveToRecent && <MaterialIcons name="check" size={16} color="#fff" />}
             </View>
-            <Text style={styles.checkboxLabel}>Bu çalışmayı 'Son Çalışmalar'a kaydet</Text>
+            <Text style={styles.checkboxLabel}>{t('saveToRecent')}</Text>
           </TouchableOpacity>
         </View>
       </View>

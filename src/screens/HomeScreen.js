@@ -13,9 +13,11 @@ import {
 } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useTheme } from "../../App";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function HomeScreen({ navigateTo, pickImage }) {
   const { isDark, themePreference, changeTheme } = useTheme();
+  const { t, language, changeLanguage } = useLanguage();
   const styles = getStyles(isDark);
   const [isSettingsVisible, setIsSettingsVisible] = useState(false);
   return (
@@ -45,19 +47,19 @@ export default function HomeScreen({ navigateTo, pickImage }) {
           >
             <TouchableOpacity activeOpacity={1} style={styles.modalContent}>
               <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>Ayarlar</Text>
+                <Text style={styles.modalTitle}>{t('settings')}</Text>
                 <TouchableOpacity onPress={() => setIsSettingsVisible(false)}>
                   <MaterialIcons name="close" size={24} color={isDark ? "#ffffff" : "#111618"} />
                 </TouchableOpacity>
               </View>
 
-              <Text style={styles.modalSectionTitle}>Tema Tercihi</Text>
+              <Text style={styles.modalSectionTitle}>{t('themePreference')}</Text>
               
               <TouchableOpacity
                 style={styles.themeOption}
                 onPress={() => changeTheme("system")}
               >
-                <Text style={styles.themeOptionText}>Sisteme Uy (Varsayılan)</Text>
+                <Text style={styles.themeOptionText}>{t('systemDefault')}</Text>
                 {themePreference === "system" && <MaterialIcons name="check" size={20} color="#13b6ec" />}
               </TouchableOpacity>
 
@@ -65,7 +67,7 @@ export default function HomeScreen({ navigateTo, pickImage }) {
                 style={styles.themeOption}
                 onPress={() => changeTheme("light")}
               >
-                <Text style={styles.themeOptionText}>Açık Tema</Text>
+                <Text style={styles.themeOptionText}>{t('lightTheme')}</Text>
                 {themePreference === "light" && <MaterialIcons name="check" size={20} color="#13b6ec" />}
               </TouchableOpacity>
 
@@ -73,8 +75,26 @@ export default function HomeScreen({ navigateTo, pickImage }) {
                 style={styles.themeOption}
                 onPress={() => changeTheme("dark")}
               >
-                <Text style={styles.themeOptionText}>Koyu Tema</Text>
+                <Text style={styles.themeOptionText}>{t('darkTheme')}</Text>
                 {themePreference === "dark" && <MaterialIcons name="check" size={20} color="#13b6ec" />}
+              </TouchableOpacity>
+
+              <Text style={[styles.modalSectionTitle, { marginTop: 24 }]}>{t('languagePreference')}</Text>
+              
+              <TouchableOpacity
+                style={styles.themeOption}
+                onPress={() => changeLanguage("en")}
+              >
+                <Text style={styles.themeOptionText}>{t('english')}</Text>
+                {language === "en" && <MaterialIcons name="check" size={20} color="#13b6ec" />}
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.themeOption}
+                onPress={() => changeLanguage("tr")}
+              >
+                <Text style={styles.themeOptionText}>{t('turkish')}</Text>
+                {language === "tr" && <MaterialIcons name="check" size={20} color="#13b6ec" />}
               </TouchableOpacity>
             </TouchableOpacity>
           </TouchableOpacity>
@@ -94,19 +114,18 @@ export default function HomeScreen({ navigateTo, pickImage }) {
           >
             <View style={styles.heroOverlay} />
             <View style={styles.badgeContainer}>
-              <Text style={styles.badgeText}>Açık Kaynak</Text>
+              <Text style={styles.badgeText}>{t('openSource')}</Text>
             </View>
           </ImageBackground>
 
           {/* Title and Subtitle */}
           <View style={styles.titleContainer}>
-            <Text style={styles.mainTitle}>Yaratıcılığını</Text>
+            <Text style={styles.mainTitle}>{t('unleashYour')}</Text>
             <Text style={[styles.mainTitle, { color: "#13b6ec" }]}>
-              Serbest Bırak
+              {t('creativity')}
             </Text>
             <Text style={styles.subtitle}>
-              AR teknolojisi ile dünyayı tuvalin olarak kullan. Çizim yap,
-              fotoğraf yükle ve paylaş.
+              {t('homeSubtitle')}
             </Text>
           </View>
 
@@ -117,7 +136,7 @@ export default function HomeScreen({ navigateTo, pickImage }) {
               onPress={pickImage}
             >
               <MaterialIcons name="view-in-ar" size={28} color="#101d22" />
-              <Text style={styles.primaryButtonText}>Çizime Başla</Text>
+              <Text style={styles.primaryButtonText}>{t('startDrawing')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -125,15 +144,7 @@ export default function HomeScreen({ navigateTo, pickImage }) {
               onPress={() => navigateTo("RecentWorks")}
             >
               <MaterialIcons name="photo-library" size={24} color={isDark ? "#ffffff" : "#111618"} />
-              <Text style={styles.secondaryButtonText}>Son Çalışmalar</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.actionButton, styles.tertiaryButton]}
-              onPress={() => navigateTo("Support")}
-            >
-              <MaterialIcons name="favorite" size={24} color="#f43f5e" />
-              <Text style={styles.tertiaryButtonText}>Destek Ol</Text>
+              <Text style={styles.secondaryButtonText}>{t('recentWorks')}</Text>
             </TouchableOpacity>
           </View>
 

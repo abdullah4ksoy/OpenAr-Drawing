@@ -2,14 +2,16 @@ import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { useTheme } from "../../App";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Controls({ onPickImage, opacity, onOpacityChange, onLock, isLandscape, onToggleOrientation, drawingMode, isTorchOn, onToggleTorch }) {
   const { isDark } = useTheme();
+  const { t } = useLanguage();
   
   return (
     <View style={[styles.container, isDark ? { backgroundColor: 'rgba(18, 18, 18, 0.85)' } : { backgroundColor: 'rgba(255, 255, 255, 0.85)' }]}>
       <View style={styles.sliderContainer}>
-        <Text style={[styles.label, { color: isDark ? '#ffffff' : '#111618' }]}>Saydamlık: %{Math.round(opacity * 100)}</Text>
+        <Text style={[styles.label, { color: isDark ? '#ffffff' : '#111618' }]}>{t('opacity').replace('%', Math.round(opacity * 100))}</Text>
         <Slider
           style={styles.slider}
           minimumValue={0.1}
@@ -23,7 +25,7 @@ export default function Controls({ onPickImage, opacity, onOpacityChange, onLock
       
       <View style={styles.buttonRow}>
         <TouchableOpacity style={styles.button} onPress={onPickImage}>
-          <Text style={styles.buttonText}>Resim Seç</Text>
+          <Text style={styles.buttonText}>{t('pickImage')}</Text>
         </TouchableOpacity>
         
         {drawingMode === 'camera' && (
@@ -31,16 +33,16 @@ export default function Controls({ onPickImage, opacity, onOpacityChange, onLock
             style={[styles.button, isTorchOn ? styles.torchOnButton : styles.torchOffButton]} 
             onPress={onToggleTorch}
           >
-            <Text style={styles.buttonText}>Fener</Text>
+            <Text style={styles.buttonText}>{t('torch')}</Text>
           </TouchableOpacity>
         )}
 
         <TouchableOpacity style={[styles.button, styles.rotateButton]} onPress={onToggleOrientation}>
-          <Text style={styles.buttonText}>{isLandscape ? 'Dik' : 'Yatay'}</Text>
+          <Text style={styles.buttonText}>{isLandscape ? t('portrait') : t('landscape')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={[styles.button, styles.lockButton]} onPress={onLock}>
-          <Text style={styles.buttonText}>Sabitle</Text>
+          <Text style={styles.buttonText}>{t('lock')}</Text>
         </TouchableOpacity>
       </View>
     </View>

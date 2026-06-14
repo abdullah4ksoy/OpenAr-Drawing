@@ -14,9 +14,11 @@ import {
 import { MaterialIcons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTheme } from "../../App";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function RecentWorksScreen({ onClose, onRestoreWork }) {
   const { isDark } = useTheme();
+  const { t } = useLanguage();
   const styles = getStyles(isDark);
   const [works, setWorks] = useState([]);
 
@@ -47,11 +49,11 @@ export default function RecentWorksScreen({ onClose, onRestoreWork }) {
 
   const confirmDelete = (id) => {
     Alert.alert(
-      "Silmeyi Onayla",
-      "Bu çalışmayı silmek istediğinize emin misiniz?",
+      t('confirmDelete'),
+      t('deleteWorkConfirm'),
       [
-        { text: "İptal", style: "cancel" },
-        { text: "Sil", style: "destructive", onPress: () => deleteWork(id) },
+        { text: t('cancel'), style: "cancel" },
+        { text: t('delete'), style: "destructive", onPress: () => deleteWork(id) },
       ]
     );
   };
@@ -74,7 +76,7 @@ export default function RecentWorksScreen({ onClose, onRestoreWork }) {
         <Image source={{ uri: item.imageUri }} style={styles.thumbnail} resizeMode="cover" />
         <View style={styles.cardInfo}>
           <Text style={styles.cardMode}>
-            {item.drawingMode === "camera" ? "Kamerayla Çizin" : "Ekranla Çizin"}
+            {item.drawingMode === "camera" ? t('drawWithCamera') : t('drawWithScreen')}
           </Text>
           <Text style={styles.cardDate}>{dateStr}</Text>
         </View>
@@ -96,16 +98,16 @@ export default function RecentWorksScreen({ onClose, onRestoreWork }) {
           <TouchableOpacity style={styles.iconButton} onPress={onClose}>
             <MaterialIcons name="arrow-back" size={26} color={isDark ? "#ffffff" : "#0f172a"} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>Son Çalışmalar</Text>
+          <Text style={styles.headerTitle}>{t('recentWorks')}</Text>
           <View style={styles.placeholderBtn} />
         </View>
 
         {works.length === 0 ? (
           <View style={styles.emptyContainer}>
             <MaterialIcons name="photo-library" size={64} color={isDark ? "#333" : "#cbd5e1"} />
-            <Text style={styles.emptyText}>Henüz kaydedilmiş bir çalışma yok.</Text>
+            <Text style={styles.emptyText}>{t('noSavedWorks')}</Text>
             <Text style={styles.emptySubText}>
-              Çizim modunda "Son Çalışmalara Kaydet" seçeneğini işaretleyerek çalışmalarınızı buraya kaydedebilirsiniz.
+              {t('noSavedWorksSub')}
             </Text>
           </View>
         ) : (

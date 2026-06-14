@@ -22,6 +22,7 @@ import HomeScreen from "./src/screens/HomeScreen";
 import SupportScreen from "./src/screens/SupportScreen";
 import ModeSelectScreen from "./src/screens/ModeSelectScreen";
 import RecentWorksScreen from "./src/screens/RecentWorksScreen";
+import { LanguageProvider, useLanguage } from "./src/context/LanguageContext";
 // ---------- THEME CONTEXT SYSTEM ---------- //
 export const ThemeContext = createContext();
 
@@ -95,6 +96,7 @@ function AppContent() {
   const [currentTransform, setCurrentTransform] = useState({ scale: 1, translateX: 0, translateY: 0 });
   
   const { isDark } = useTheme();
+  const { t } = useLanguage();
 
   const toggleOrientation = async () => {
     if (isLandscape) {
@@ -270,7 +272,7 @@ function AppContent() {
             { justifyContent: "center", alignItems: "center" },
           ]}
         >
-          <Text style={{ color: "white" }}>Kamera izni verilmedi.</Text>
+          <Text style={{ color: "white" }}>{t('cameraPermissionDenied')}</Text>
           <TouchableOpacity
             style={{
               marginTop: 20,
@@ -280,7 +282,7 @@ function AppContent() {
             }}
             onPress={() => setCurrentScreen("Home")}
           >
-            <Text style={{ color: "white" }}>Geri Dön</Text>
+            <Text style={{ color: "white" }}>{t('goBack')}</Text>
           </TouchableOpacity>
         </View>
       );
@@ -332,7 +334,7 @@ function AppContent() {
               style={styles.backButton}
               onPress={resetOrientationAndGoHome}
             >
-              <Text style={styles.backButtonText}>Kapat</Text>
+              <Text style={styles.backButtonText}>{t('close')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -356,7 +358,7 @@ function AppContent() {
             onLongPress={() => setIsLocked(false)}
             delayLongPress={1000}
           >
-            <Text style={styles.unlockText}>Kilidi Açmak İçin Basılı Tut</Text>
+            <Text style={styles.unlockText}>{t('holdToUnlock')}</Text>
           </TouchableOpacity>
         </SafeAreaView>
       )}
@@ -366,9 +368,11 @@ function AppContent() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AppContent />
-    </ThemeProvider>
+    <LanguageProvider>
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
+    </LanguageProvider>
   );
 }
 
